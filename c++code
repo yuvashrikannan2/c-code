@@ -1,0 +1,152 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+// Utility function for line breaks
+void divider(const string& title) {
+    cout << "\n=== " << title << " ===\n";
+}
+
+// 1. Student Average Calculator
+void studentAverage() {
+    divider("Student Average Calculator");
+    int count;
+    cout << "How many grades (1–5)? ";
+    cin >> count;
+    if (count < 1 || count > 5) {
+        cout << "Invalid input.\n";
+        return;
+    }
+    float total = 0, grade;
+    for (int i = 1; i <= count; ++i) {
+        cout << "Grade " << i << ": ";
+        cin >> grade;
+        total += grade;
+    }
+    cout << "Average: " << total / count << endl;
+}
+
+// 2. Basic Calculator
+void calculator() {
+    divider("Basic Calculator");
+    double x, y;
+    char op;
+    cout << "Enter calculation (e.g. 8 * 3): ";
+    cin >> x >> op >> y;
+    switch (op) {
+        case '+': cout << "Sum: " << x + y << endl; break;
+        case '-': cout << "Difference: " << x - y << endl; break;
+        case '*': cout << "Product: " << x * y << endl; break;
+        case '/': 
+            if (y != 0) cout << "Quotient: " << x / y << endl;
+            else cout << "Error: Division by zero.\n";
+            break;
+        default: cout << "Unknown operator.\n";
+    }
+}
+
+// 3. Address Book Manager
+void addressBook() {
+    divider("Address Book Manager");
+    vector<pair<string, string>> book;
+    string name, phone;
+    char again;
+    do {
+        cout << "Name: ";
+        cin >> name;
+        cout << "Phone: ";
+        cin >> phone;
+        book.emplace_back(name, phone);
+        cout << "Add another? (y/n): ";
+        cin >> again;
+    } while (again == 'y');
+    cout << "\nSaved Contacts:\n";
+    for (const auto& entry : book)
+        cout << entry.first << " - " << entry.second << endl;
+}
+
+// 4. To-Do List Tracker
+void todoList() {
+    divider("To-Do List Tracker");
+    vector<string> list;
+    string task;
+    char again;
+    cin.ignore(); // flush newline
+    do {
+        cout << "Task: ";
+        getline(cin, task);
+        list.push_back(task);
+        cout << "Add another? (y/n): ";
+        cin >> again;
+        cin.ignore();
+    } while (again == 'y');
+    cout << "\nYour Tasks:\n";
+    for (size_t i = 0; i < list.size(); ++i)
+        cout << i + 1 << ". " << list[i] << endl;
+}
+
+// 5. Number Guessing Game
+void guessGame() {
+    divider("Number Guessing Game");
+    srand(time(nullptr));
+    int target = rand() % 100 + 1, guess;
+    cout << "Guess a number (1–100): ";
+    do {
+        cin >> guess;
+        if (guess < target) cout << "Too low. Try again: ";
+        else if (guess > target) cout << "Too high. Try again: ";
+    } while (guess != target);
+    cout << "🎉 You got it!\n";
+}
+
+// 6. Mini Quiz Challenge
+void quizGame() {
+    divider("Mini Quiz Challenge");
+    int score = 0;
+    string ans;
+    
+    cout << "1. Capital of Japan?\n";
+    cout << "a) Seoul\nb) Tokyo\nc) Beijing\nd) Bangkok\n";
+    cin >> ans;
+    if (ans == "b") ++score;
+
+    cout << "2. What is 12 / 4?\n";
+    cout << "a) 2\nb) 3\nc) 4\nd) 6\n";
+    cin >> ans;
+    if (ans == "b") ++score;
+
+    cout << "Score: " << score << "/2\n";
+}
+
+// Main Menu
+int main() {
+    int option;
+    do {
+        divider("Main Menu");
+        cout << "1. Student Average\n";
+        cout << "2. Calculator\n";
+        cout << "3. Address Book\n";
+        cout << "4. To-Do List\n";
+        cout << "5. Guess Game\n";
+        cout << "6. Quiz Game\n";
+        cout << "0. Exit\n";
+        cout << "Choose an option: ";
+        cin >> option;
+
+        switch (option) {
+            case 1: studentAverage(); break;
+            case 2: calculator(); break;
+            case 3: addressBook(); break;
+            case 4: todoList(); break;
+            case 5: guessGame(); break;
+            case 6: quizGame(); break;
+            case 0: cout << "Exiting... Have a great day!\n"; break;
+            default: cout << "Invalid choice.\n";
+        }
+    } while (option != 0);
+
+    return 0;
+}
